@@ -1,152 +1,421 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Professional Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maaz Ahmed Khan | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Maaz Ahmed Khan, junior frontend developer in Karachi."
+    />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- Header Section -->
     <header>
-      <nav class="navbar">
-        <div class="container">
-          <a href="#home" class="logo">MyPortfolio</a>
-          <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+      <div class="wrap bar">
+        <a class="logo" href="#home"><u>Portfolio</u><b>.</b></a> 
+        <nav id="nav">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#badges">Badges</a><a href="#journey">Journey</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <div class="row">
+          <button
+            id="theme"
+            class="icon"
+            aria-label="Switch light or dark mode"
+          >
+            ◐</button
+          ><button
+            id="menu"
+            class="icon"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
         </div>
-      </nav>
+      </div>
     </header>
-    
-    <div class="max container">
-    
-    <!-- Photo Section -->
-    <section id="photo" class="photo-section">
-      <img src="My picture.jpg" alt="Your Photo" />
-      <h1>Maaz Ahmed Khan</h1>
-      <p>I'm a passionate Frontend Developer.</p>
-    </section>
-    </div>
-
-    <!-- Home Section -->
-    <div class="max container">
-      <section id="home" class="hero">
-        <div class="container">
-          <h1>Welcome to My Portfolio</h1>
-          <p>I craft beautiful and functional websites.</p>
-          <a href="#projects" class="btn">View My Work</a>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="section">
-        <div class="container">
-          <h2>About Me</h2>
+    <main>
+      <section id="home" class="wrap hero">
+        <div>
+          <p class="gold">Assalam o alaikum, I’m</p>
+          <h1>Maaz Ahmed Khan</h1>
+          <h2>Junior Frontend Developer</h2>
           <p>
-            I am a passionate Frontend Developer with expertise in creating
-            modern, responsive designs.
+            I build responsive, easy-to-use websites with HTML, CSS, JavaScript
+            and Bootstrap. Open to internships and junior roles.
           </p>
-          <div class="skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>Responsive Design</span>
+          <div class="row">
+            <a class="btn" href="Maaz_Ahmed_Khan_CV.pdf" download>Download CV</a
+            ><a class="btn ghost" href="#contact">Hire me</a>
+          </div>
+        </div>
+        <img src="profile.jpg" alt="Maaz Ahmed Khan" />
+      </section>
+      <section id="about" class="wrap">
+        <h2 class="title">About me</h2>
+        <div class="about">
+          <img class="round reveal" src="profile.jpg" alt="Maaz Ahmed Khan" />
+          <div class="reveal">
+            <h3 class="accent">I’m Maaz Ahmed Khan</h3>
+            <p>
+              After nearly four years of office work in the Pakistan Navy, I’m
+              building my career in web development. I trained at SMIT, I’m
+              studying computer science at Virtual University, and I bring the
+              discipline and teamwork my earlier work taught me.
+            </p>
+            <ul class="pills">
+              <li>Responsive websites</li>
+              <li>Landing pages</li>
+              <li>Design to HTML, CSS and JavaScript</li>
+            </ul>
           </div>
         </div>
       </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="section">
-        <div class="container">
-          <h2>My Projects</h2>
-          <div class="project-grid">
-            <div class="project-card">
-              <h1>Project 1</h1>
-              <p>This is a foodPanda Website clone.</p>
+      <section id="skills" class="wrap">
+        <h2 class="title">My skills</h2>
+        <ul class="skills reveal">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Bootstrap</li>
+          <li>Responsive design</li>
+          <li>GitHub</li>
+          <li>C++ basics</li>
+        </ul>
+      </section>
+      <section id="projects" class="wrap">
+        <h2 class="title">My projects</h2>
+        <div class="projects">
+          <article class="pcard reveal">
+            <img
+              src="Foodpanda.jpg"
+              alt="Foodpanda Clone screenshot"
+              loading="lazy"
+            />
+            <div class="pbody">
+              <h3>Foodpanda Clone</h3>
+              <p>
+                A food delivery homepage inspired by Foodpanda, with location
+                input, restaurant partner section, supported cities, app
+                promotion and FAQs.
+              </p>
+            </div>
+            <div class="pline"><b>Built with</b><span>HTML, CSS</span></div>
+            <div class="pfoot">
               <a
+                class="live"
                 href="https://maazah12.github.io/Foodpanda-Website-clone/"
                 target="_blank"
-                class="btn"
-                >Live Demo</a
+                rel="noopener"
+                >Live demo</a
+              ><a
+                href="https://github.com/Maazah12/Foodpanda-Website-clone"
+                target="_blank"
+                rel="noopener"
+                >GitHub code</a
+              ><a
+                class="arrow"
+                href="https://maazah12.github.io/Foodpanda-Website-clone/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Foodpanda Clone"
+                >→</a
               >
             </div>
-
-            <div class="project-card">
-              <h1>Project 2</h1>
-              <p>This is my Threadly Fashion Website.</p>
+          </article>
+          <article class="pcard reveal">
+            <img
+              src="Threadly.jpg"
+              alt="Threadly Fashion screenshot"
+              loading="lazy"
+            />
+            <div class="pbody">
+              <h3>Threadly Fashion</h3>
+              <p>
+                A fashion store interface with login and signup screens, men’s,
+                women’s and kids’ collections, product search, cart and dark
+                mode.
+              </p>
+            </div>
+            <div class="pline">
+              <b>Built with</b><span>HTML, CSS, JavaScript</span>
+            </div>
+            <div class="pfoot">
               <a
+                class="live"
                 href="https://maazah12.github.io/Threadly-Fashion/"
                 target="_blank"
-                class="btn"
-                >Live Demo</a
+                rel="noopener"
+                >Live demo</a
+              ><a
+                href="https://github.com/Maazah12/Threadly-Fashion"
+                target="_blank"
+                rel="noopener"
+                >GitHub code</a
+              ><a
+                class="arrow"
+                href="https://maazah12.github.io/Threadly-Fashion/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Threadly Fashion"
+                >→</a
               >
             </div>
-
-            <div class="project-card">
-              <h1>Project 3</h1>
-              <p>This is my Expertizo Website clone.</p>
+          </article>
+          <article class="pcard reveal">
+            <img
+              src="Expertizo.png"
+              alt="Expertizo Clone screenshot"
+              loading="lazy"
+            />
+            <div class="pbody">
+              <h3>Expertizo Clone</h3>
+              <p>
+                A software company website inspired by Expertizo, with hero,
+                services, technology stack, portfolio, testimonials, careers and
+                contact sections.
+              </p>
+            </div>
+            <div class="pline">
+              <b>Built with</b><span>HTML, CSS, Bootstrap</span>
+            </div>
+            <div class="pfoot">
               <a
+                class="live"
                 href="https://maazah12.github.io/Expertizo-Clone/"
                 target="_blank"
-                class="btn"
-                >Live Demo</a
+                rel="noopener"
+                >Live demo</a
+              ><a
+                href="https://github.com/Maazah12/Expertizo-Clone"
+                target="_blank"
+                rel="noopener"
+                >GitHub code</a
+              ><a
+                class="arrow"
+                href="https://maazah12.github.io/Expertizo-Clone/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Expertizo Clone"
+                >→</a
               >
             </div>
-
-            <div class="project-card">
-              <h1>Project 4</h1>
-              <p>This is a Salani Welfare trust login page.</p>
+          </article>
+          <article class="pcard reveal">
+            <img
+              src="Saylani.png"
+              alt="Saylani Login Page screenshot"
+              loading="lazy"
+            />
+            <div class="pbody">
+              <h3>Saylani Login Page</h3>
+              <p>
+                A login screen for Saylani with email and password fields,
+                forgot password, Google, Facebook and Apple sign-in buttons and
+                a create account link. Front-end design only.
+              </p>
+            </div>
+            <div class="pline"><b>Built with</b><span>HTML, CSS</span></div>
+            <div class="pfoot">
               <a
+                class="live"
                 href="https://maazah12.github.io/My-Tenth-Assignment/"
                 target="_blank"
-                class="btn"
-                >Live Demo</a
+                rel="noopener"
+                >Live demo</a
+              ><a
+                href="https://github.com/Maazah12/My-Tenth-Assignment"
+                target="_blank"
+                rel="noopener"
+                >GitHub code</a
+              ><a
+                class="arrow"
+                href="https://maazah12.github.io/My-Tenth-Assignment/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Saylani Login Page"
+                >→</a
+              >
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img
+              src="Airbnb.jpg"
+              alt="Airbnb Website Clone screenshot"
+              loading="lazy"
+            />
+            <div class="pbody">
+              <h3>Airbnb Website Clone</h3>
+              <p>
+                A booking interface inspired by Airbnb, with destination, date
+                and guest search, and stay listings showing photos, ratings and
+                nightly prices.
+              </p>
+            </div>
+            <div class="pline"><b>Built with</b><span>HTML, CSS</span></div>
+            <div class="pfoot">
+              <a
+                class="live"
+                href="https://maazah12.github.io/Airbnb-Clone/"
+                target="_blank"
+                rel="noopener"
+                >Live demo</a
+              ><a
+                href="https://github.com/Maazah12/Airbnb-Clone"
+                target="_blank"
+                rel="noopener"
+                >GitHub code</a
+              ><a
+                class="arrow"
+                href="https://maazah12.github.io/Airbnb-Clone/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Airbnb Website Clone"
+                >→</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="badges" class="wrap">
+        <h2 class="title">Cisco Networking Academy</h2>
+        <p class="lead">C++ Essentials 1, verified digital badge.</p>
+        <div class="badge">
+          <div
+            data-iframe-width="150"
+            data-iframe-height="270"
+            data-share-badge-id="8992bc1e-1fca-4167-8123-8567c3c93b9a"
+            data-share-badge-host="https://www.credly.com"
+          ></div>
+        </div>
+        <script
+          type="text/javascript"
+          async
+          src="//cdn.credly.com/assets/utilities/embed.js"
+        ></script>
+      </section>
+      <section id="journey" class="wrap">
+        <h2 class="title">Experience and education</h2>
+        <div class="grid two">
+          <div>
+            <h3>Work</h3>
+            <ul class="timeline">
+              <li class="reveal">
+                <span>Dec 2021 – Oct 2025</span>
+                <h4>Writer, Pakistan Navy</h4>
+                <p>
+                  Handled office records, correspondence and data entry, where
+                  accuracy and deadlines mattered every day.
+                </p>
+              </li>
+              <li class="reveal">
+                <span>Feb 2017 – May 2018</span>
+                <h4>Data Entry Operator, MediaTrack</h4>
+                <p>
+                  Entered and maintained business data with attention to detail.
+                </p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Study</h3>
+            <ul class="timeline">
+              <li class="reveal">
+                <span>2026 – 2030</span>
+                <h4>BS Computer Science, Virtual University</h4>
+                <p>Currently studying.</p>
+              </li>
+              <li class="reveal">
+                <span>Sep – Dec 2024</span>
+                <h4>Web & App Development, SMIT</h4>
+                <p>Saylani Mass IT Training diploma.</p>
+              </li>
+              <li class="reveal">
+                <span>2017 – 2021</span>
+                <h4>Diploma in Electronics</h4>
+                <p>Keman Institute of Management Science & Technology.</p>
+              </li>
+              <li class="reveal">
+                <span>Certificate</span>
+                <h4>C++ Essentials 1</h4>
+                <p>Cisco Networking Academy with Virtual University.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="wrap">
+        <h2 class="title">Get in touch</h2>
+        <div class="grid two">
+          <div class="reveal">
+            <p>
+              Have an internship, job or project in mind? Send me a message.
+            </p>
+            <p>
+              <a href="mailto:amaaz5315@gmail.com">amaaz5315@gmail.com</a
+              ><br /><a href="tel:+923367773054">+92 336 7773054</a
+              ><br />Karachi, Pakistan
+            </p>
+            <div class="row">
+              <a
+                class="btn small"
+                href="https://wa.me/923367773054"
+                target="_blank"
+                rel="noopener"
+                >WhatsApp</a
+              ><a
+                class="btn small ghost"
+                href="https://www.linkedin.com/in/maaz-ahmedkhan-597a57306"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              ><a
+                class="btn small ghost"
+                href="https://github.com/Maazah12"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
               >
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="section contact">
-        <div class="container">
-          <h2>Get in Touch</h2>
-          <form class="contact-form">
-            <input type="text" placeholder="Name" required />
-            <input type="email" placeholder="Email" required />
-            <textarea placeholder="Message" required></textarea>
-            <button type="submit" class="btn">Send Message</button>
+          <form id="form">
+            <label>Name<input name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label
+              >Message<textarea name="message" rows="5" required></textarea>
+            </label>
+            <input
+              name="_honey"
+              class="hp"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <button class="btn">Send message</button>
+            <p id="status" role="status"></p>
           </form>
-          <div class="social-links">
-            <a
-              href="https://www.linkedin.com/in/maaz-ahmed-597a57306/"
-              target="_blank"
-              >LinkedIn</a
-            >
-            <a href="https://github.com/Maazah12/" target="_blank">GitHub</a>
-          </div>
         </div>
       </section>
-    </div>
-
-    <!-- Footer Section -->
+    </main>
     <footer>
-      <div class="container">
-        <p>&copy; 2023 My Portfolio. All Rights Reserved.</p>
-        <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <div class="wrap">
+        <nav class="flinks">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#badges">Badges</a><a href="#journey">Journey</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <p>© <span id="year">2026</span> Maaz Ahmed Khan</p>
       </div>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
