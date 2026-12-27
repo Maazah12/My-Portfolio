@@ -263,3 +263,38 @@ if (badge) {
   size();
   frame();
 })();
+
+// second Cisco badge
+if (badge) {
+  const second = document.createElement("div");
+  second.className = "badge";
+  second.style.marginTop = "24px";
+  second.innerHTML =
+    '<img src="badge_2.png" alt="C++ Essentials 2 badge"><div><h3>C++ Essentials 2</h3><dl><div><dt>Issued by</dt><dd>Cisco Networking Academy</dd></div><div><dt>Study mode</dt><dd>Self-paced</dd></div><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Topics</dt><dd>Object-oriented programming, classes, inheritance, exceptions</dd></div></dl></div>';
+  badge.after(second);
+  const intro = document.querySelector("#badges .lead");
+  if (intro) intro.textContent = "C++ Essentials 1 and 2, verified digital badges.";
+}
+
+// use the Essentials 2 link already in index.html, then remove the duplicate section
+if (badge) {
+  const first = "8992bc1e-1fca-4167-8123-8567c3c93b9a";
+  const found = document.body.innerHTML.matchAll(
+    /(?:data-share-badge-id="|credly\.com\/(?:embedded_badge|badges)\/)([0-9a-f-]{36})/g,
+  );
+  const id = [...found].map((m) => m[1]).find((v) => v !== first);
+  const card = badge.nextElementSibling;
+  if (id && card) {
+    card
+      .querySelector("dl")
+      .insertAdjacentHTML(
+        "afterend",
+        `<a class="btn small" target="_blank" rel="noopener" href="https://www.credly.com/badges/${id}">Verify on Credly</a>`,
+      );
+    const main = badge.closest("section");
+    document.querySelectorAll("main section").forEach((s) => {
+      const title = s.querySelector("h2");
+      if (s !== main && title && title.textContent.includes("Cisco")) s.remove();
+    });
+  }
+}
