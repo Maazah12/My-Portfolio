@@ -71,7 +71,7 @@ $("form").onsubmit = async (e) => {
 // tab icon
 document.head.insertAdjacentHTML(
   "beforeend",
-  `<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230066cc'/><text x='16' y='22' font-size='16' font-family='Arial' fill='white' text-anchor='middle'>MK</text></svg>">`,
+  `<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%239e4e09'/><text x='16' y='22' font-size='16' font-family='Arial' fill='white' text-anchor='middle'>MK</text></svg>">`,
 );
 
 // highlight current section in menu + back to top button
@@ -118,7 +118,23 @@ if (row) {
   };
   cards.forEach((card) => {
     card.addEventListener("pointerenter", () => raise(card));
-    card.addEventListener("focusin", () => raise(card));
+    card.addEventListener("focusin", (e) => {
+      if (e.target.matches(":focus-visible")) raise(card); // keyboard only
+    });
+    const lower = () => {
+      card.classList.remove("up");
+      picked = false;
+    };
+    // mouse moves away (or finger lifts elsewhere): card goes back down
+    card.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") lower();
+    });
+    card.addEventListener("focusout", (e) => {
+      if (!card.contains(e.relatedTarget)) lower();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!card.contains(e.target) && card.classList.contains("up")) lower();
+    });
   });
   const controls = document.createElement("div");
   controls.className = "slide-controls";
@@ -146,40 +162,92 @@ if (badge) {
   pic.onerror = () => pic.remove();
 }
 
-// background: 3D particle wave
+// background: sunset in dark mode, sunrise morning in light mode
 (() => {
-  const c = document.createElement("canvas"),
-    x = c.getContext("2d");
+  const c = document.createElement("canvas"), x = c.getContext("2d");
   c.id = "net";
   c.setAttribute("aria-hidden", "true");
   document.body.prepend(c);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let mouse = 0, t = 0;
+  let t = 0;
+  const grad = (y0, y1, stops) => {
+    const g = x.createLinearGradient(0, y0, 0, y1);
+    stops.forEach((col, i) => g.addColorStop(i / (stops.length - 1), col));
+    return g;
+  };
   const frame = () => {
-    const w = c.width, h = c.height;
-    const light = root.classList.contains("light");
-    x.clearRect(0, 0, w, h);
-    const cols = w < 700 ? 34 : 64, rows = 26;
-    x.fillStyle = x.strokeStyle = light ? "#0066cc" : "#38e8ff";
-    for (let r = rows - 1; r >= 0; r--) {
-      const depth = 1 + r * 0.14,
-        fade = 1 - r / rows;
+    const w = c.width, h = c.height, light = root.classList.contains("light");
+    const sea = h * 0.72, sx = w * (light ? 0.22 : 0.5);
+    const R = Math.min(w, h) * 0.17;
+    const sy = sea - R * ((light ? 1.8 : 0.45) + 0.2 * Math.sin(t * 0.12));
+    // sky
+    x.fillStyle = grad(0, sea, light ? ["#8fcdf2", "#c4e6fa", "#ffe9cf", "#ffd49a"] : ["#0d0604", "#1f0f05", "#59300a", "#9e4e09", "#e87309"]);
+    x.fillRect(0, 0, w, sea);
+    // sun and its glow
+    const glow = x.createRadialGradient(sx, sy, R * 0.6, sx, sy, R * 3.5);
+    glow.addColorStop(0, light ? "#fff3a6cc" : "#fcbd5c99");
+    glow.addColorStop(1, light ? "#fff3a600" : "#e8730900");
+    x.fillStyle = glow;
+    x.fillRect(0, 0, w, sea);
+    x.fillStyle = grad(sy - R, sy + R, light ? ["#fffef0", "#fff0a0", "#ffd24d"] : ["#fff0c9", "#fcbd5c", "#e87309"]);
+    x.beginPath();
+    x.arc(sx, sy, R, 0, 7);
+    x.fill();
+    // drifting clouds
+    x.fillStyle = light ? "#ffffffdd" : "#1f0f0566";
+    for (let i = 0; i < 6; i++) {
+      const cx = ((i * 0.23 * w + t * (8 + i * 2)) % (w + 500)) - 250;
       x.beginPath();
-      const pts = [];
-      for (let i = 0; i < cols; i++) {
-        const px = w / 2 + ((i / (cols - 1) - 0.5) * w * 2.4 + mouse * 60) / depth;
-        const wave = Math.sin(i * 0.28 + t) * 34 + Math.cos(r * 0.45 + t * 0.8) * 26;
-        const py = h * 0.42 + (h * 0.62 - wave) / depth;
-        pts.push([px, py]);
-        i ? x.lineTo(px, py) : x.moveTo(px, py);
-      }
-      x.globalAlpha = fade * 0.18;
-      x.stroke();
-      x.globalAlpha = fade * 0.75;
-      pts.forEach(([px, py]) => x.fillRect(px - 1.5 * fade, py - 1.5 * fade, 1 + 3 * fade, 1 + 3 * fade));
+      x.ellipse(cx, h * (0.2 + (i % 3) * 0.13), 130 + i * 14, 7 + (i % 3) * 3, 0, 0, 7);
+      x.fill();
     }
+    // two mountain ranges
+    [[0.13, light ? "#8fb8c9" : "#4a2408", 0], [0.08, light ? "#5f9a86" : "#241105", 2]].forEach(([tall, col, seed]) => {
+      x.fillStyle = col;
+      x.beginPath();
+      x.moveTo(0, sea);
+      for (let px = 0; px <= w + 12; px += 12) {
+        const a = px / w;
+        const side = 0.25 + Math.abs(a - sx / w) * 1.8; // lower in front of the sun
+        const n = Math.abs(Math.sin(a * 9 + seed) * 0.7 + Math.sin(a * 23 + seed) * 0.3);
+        x.lineTo(px, sea - n * h * tall * side);
+      }
+      x.lineTo(w, sea);
+      x.fill();
+    });
+    // sea
+    x.fillStyle = grad(sea, h, light ? ["#8cc9e6", "#c9e8f5", "#eef8fb"] : ["#9e4e09", "#2a1204", "#0d0604"]);
+    x.fillRect(0, sea, w, h - sea);
+    // shimmering reflection and waves
+    for (let i = 0; i < 26; i++) {
+      const p = i / 26, y = sea + 3 + p * p * (h - sea);
+      const len = R * (1.6 - p) * (0.7 + 0.3 * Math.sin(t * 2 + i * 1.7));
+      x.fillStyle = light ? "#ffffffcc" : "#fcbd5c99";
+      x.fillRect(sx - len / 2 + Math.sin(t + i) * 12, y, len, 1.5 + p * 2);
+      x.fillStyle = light ? "#2f7fa855" : "#e8730940";
+      for (let k = 0; k < 4; k++) {
+        const wx = ((k * 0.29 + i * 0.137) * w + Math.sin(t * 0.6 + i + k) * 30) % w;
+        x.fillRect(wx, y + 4, 30 + p * 60, 1);
+      }
+    }
+    // birds
+    x.strokeStyle = light ? "#2b4a5c" : "#0d0604";
+    x.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const bx = ((t * 28 + i * 34) % (w + 300)) - 150;
+      const by = h * 0.3 + Math.abs(i - 2) * 16 + Math.sin(t + i) * 5;
+      const flap = Math.sin(t * 7 + i) * 6;
+      x.beginPath();
+      x.moveTo(bx - 10, by - flap);
+      x.quadraticCurveTo(bx - 4, by - 4, bx, by);
+      x.quadraticCurveTo(bx + 4, by - 4, bx + 10, by - flap);
+      x.stroke();
+    }
+    // soft veil so text stays readable
+    x.fillStyle = light ? "#ffffff40" : "#0d060455";
+    x.fillRect(0, 0, w, h);
     if (!still) {
-      t += 0.018;
+      t += 0.012;
       requestAnimationFrame(frame);
     }
   };
@@ -189,7 +257,6 @@ if (badge) {
     if (still) frame();
   };
   addEventListener("resize", size);
-  addEventListener("mousemove", (e) => (mouse = e.clientX / innerWidth - 0.5));
   new MutationObserver(() => still && frame()).observe(root, { attributeFilter: ["class"] });
   size();
   if (!still) frame();
@@ -228,4 +295,26 @@ if (badge) {
       if (s !== main && title && title.textContent.includes("Cisco")) s.remove();
     });
   }
+}
+
+// VIP cards: 3D tilt with a light that follows the pointer
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  const pick = ".card, .highlights > div, #badges .badge, .scard";
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest(pick);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", px * 100 + "%");
+    el.style.setProperty("--my", py * 100 + "%");
+    el.style.setProperty("--rx", (0.5 - py) * 8 + "deg");
+    el.style.setProperty("--ry", (px - 0.5) * 8 + "deg");
+  });
+  document.addEventListener("pointerout", (e) => {
+    const el = e.target.closest(pick);
+    if (el && !el.contains(e.relatedTarget)) {
+      el.style.removeProperty("--rx");
+      el.style.removeProperty("--ry");
+    }
+  });
 }
